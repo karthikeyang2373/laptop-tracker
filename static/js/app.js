@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
+function esc(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll(String.fromCharCode(34),'&quot;').replaceAll(String.fromCharCode(39),'&#39;');}
 function fmt(v){return v?new Date(v.replace(' ','T')+'+05:30').toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—';}
 async function api(url,options={}){const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json();if(!r.ok)throw Error(d.message||'Request failed');return d;}
 function note(s,bad=false){$('notice').textContent=s;$('notice').style.color=bad?'#a33b2d':'#42644e';}
