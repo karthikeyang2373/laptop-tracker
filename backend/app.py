@@ -87,7 +87,6 @@ def move(ident, event, source):
             {"device_id": ident, "out_time": None},
             {"$set": {"out_time": now, "out_source": source}},
             sort=[("in_time", -1)],
-            return_document=True,
         )
         if not result:
             return False, "No open IN entry"
