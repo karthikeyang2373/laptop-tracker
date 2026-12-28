@@ -1,6 +1,6 @@
 import os
 import smtplib
-from datetime import ZoneInfo
+from zoneinfo import ZoneInfo
 from email.message import EmailMessage
 
 from pymongo.errors import DuplicateKeyError
