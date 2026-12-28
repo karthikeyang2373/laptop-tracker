@@ -132,8 +132,7 @@ def summary():
         total=database.devices.count_documents({"is_active": True}),
         inside=database.entries.count_documents({"out_time": None}),
         exited_today=database.entries.count_documents({
-            "out_time": {"$ne": None},
-            "in_time": {"$gte": start, "$lt": end},
+            "out_time": {"$gte": start, "$lt": end},
         }),
     )
 
