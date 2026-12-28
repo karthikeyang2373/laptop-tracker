@@ -29,3 +29,8 @@ CREATE TABLE IF NOT EXISTS alert_log (
  sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
  UNIQUE KEY uq_alert_day_recipient (alert_date,recipient)
 );
+
+-- Local application account (change the example password before use).
+CREATE USER IF NOT EXISTS 'laptrack_user'@'localhost' IDENTIFIED BY 'change-this-password';
+GRANT ALL PRIVILEGES ON laptrack_db.* TO 'laptrack_user'@'localhost';
+FLUSH PRIVILEGES;
